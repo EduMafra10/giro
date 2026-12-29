@@ -59,7 +59,7 @@
 
 @media (min-width: 1024px) and (max-width: 1310px) {
   .painel {
-    grid-template-columns: 208px minmax(0, 1fr);
+    grid-template-columns: 240px minmax(0, 1fr);
   }
 }
 

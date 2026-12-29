@@ -2,6 +2,8 @@
 
 Painel de gestão para uma rede de concessionárias. Reúne vendas, estoque, oficina, clientes e financeiro de 24 filiais em uma tela, com o mapa do Brasil no centro.
 
+**[Abrir o painel](https://giro-amber.vercel.app/)**
+
 > Projeto de portfólio. O Grupo Marambá, as marcas Lume, Tarso e Araí, as pessoas, os carros e todos os valores são **fictícios**, gerados por código. Não há relação com nenhuma empresa real.
 
 ![Visão geral do painel](docs/visao-geral.webp)
@@ -16,7 +18,7 @@ Painel de gestão para uma rede de concessionárias. Reúne vendas, estoque, ofi
 - Simular o fim do mês mudando o ritmo de vendas e o desconto médio.
 - Trocar entre três paletas: Showroom, Metálico e Noturno.
 
-O que você muda fica salvo no navegador. Para voltar ao começo, abra o menu com o seu nome e clique em **Recomeçar demonstração**.
+O que você muda fica salvo só no seu navegador: cada visitante tem a própria demonstração, e ninguém vê o que o outro registrou. Para voltar ao começo, abra o menu com o seu nome e clique em **Recomeçar demonstração**.
 
 | Mapa e faturamento | Ficha de um carro |
 | --- | --- |

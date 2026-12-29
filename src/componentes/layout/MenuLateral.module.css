@@ -109,6 +109,7 @@
 }
 
 .regiao small {
+  flex: none;
   margin-left: auto;
   color: var(--texto-suave);
   font-size: 13px;

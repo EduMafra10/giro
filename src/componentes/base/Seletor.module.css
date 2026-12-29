@@ -76,7 +76,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1200px) {
   .botao [data-curto] {
     font-size: 0;
   }
@@ -85,7 +85,9 @@
     content: attr(data-curto);
     font-size: 14px;
   }
+}
 
+@media (max-width: 767px) {
   .lista button {
     min-height: 44px;
   }
