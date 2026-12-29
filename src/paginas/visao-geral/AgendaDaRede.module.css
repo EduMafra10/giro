@@ -1,0 +1,82 @@
+.agenda {
+  display: grid;
+  flex: 1;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--cartao-2);
+}
+
+.agenda li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  background: var(--cartao);
+}
+
+.agenda time {
+  display: grid;
+  place-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 99px;
+  background: var(--cartao-2);
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.agenda time b {
+  font-size: 16px;
+}
+
+.agenda [data-cor='cheia'] {
+  background: var(--dado-1);
+  color: var(--sobre-dado);
+}
+
+.agenda [data-cor='destaque'] {
+  background: var(--destaque-fundo);
+  color: var(--destaque);
+}
+
+.agenda [data-cor='alerta'] {
+  background: var(--critico-fundo);
+  color: var(--critico);
+}
+
+.agenda h3 {
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.agenda p {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .agenda {
+    padding: 6px;
+  }
+
+  .agenda li {
+    gap: 10px;
+    padding: 9px 10px;
+  }
+
+  .agenda h3 {
+    font-size: 14px;
+  }
+
+  .agenda li button {
+    min-height: 44px;
+    padding: 0 11px;
+  }
+}

@@ -1,0 +1,116 @@
+.dias {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  min-height: 208px;
+  margin-top: 16px;
+}
+
+.dias button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+.dias button > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.dias button i {
+  border-radius: 5px;
+  opacity: 0.86;
+  transition: opacity 150ms ease;
+}
+
+.dias small {
+  color: var(--texto-suave);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dias em {
+  position: absolute;
+  right: 0;
+  bottom: calc(24px + (100% - 24px) * var(--meta));
+  left: 0;
+  border-top: 1.5px dashed var(--texto-suave);
+  pointer-events: none;
+}
+
+.dias button[aria-pressed='true'] > span {
+  border-radius: 5px;
+  background: linear-gradient(to top, var(--cartao-2), transparent);
+}
+
+.dias button[aria-pressed='true'] i {
+  opacity: 1;
+}
+
+.dias button[aria-pressed='true'] small {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+[data-tipo='novos'] {
+  background: var(--dado-1);
+}
+
+[data-tipo='seminovos'] {
+  background: var(--dado-2);
+}
+
+[data-tipo='previsao'] {
+  background: repeating-linear-gradient(-45deg, var(--dado-apagado) 0 4px, transparent 4px 8px);
+  box-shadow: inset 0 0 0 1px var(--dado-apagado);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legenda i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legenda [data-tipo='meta'] {
+  width: 16px;
+  height: 0;
+  border-top: 1.5px dashed var(--texto-suave);
+  border-radius: 0;
+}
+
+@media (max-width: 767px) {
+  .dias {
+    gap: 2px;
+  }
+
+  .dias small {
+    font-size: 10px;
+    letter-spacing: -0.03em;
+  }
+
+  .dias button:nth-child(even) small {
+    visibility: hidden;
+  }
+}

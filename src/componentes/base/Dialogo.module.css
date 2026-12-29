@@ -1,0 +1,126 @@
+.dialogo {
+  border: 0;
+  background: none;
+  color: var(--texto);
+  overflow: visible;
+}
+
+.dialogo::backdrop {
+  background: var(--veu);
+  animation: surgir 180ms ease;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  background: var(--camada);
+  box-shadow: var(--sombra-janela);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cabecalho > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.cabecalho h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cabecalho p {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.central {
+  width: min(480px, calc(100% - 24px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+}
+
+.central .conteudo {
+  gap: 14px;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px;
+  border-radius: 22px;
+  animation: crescer 240ms var(--saida);
+}
+
+.lateral {
+  width: min(420px, calc(100% - 24px));
+  max-width: none;
+  height: calc(100dvh - 24px);
+  max-height: none;
+  margin: 12px 12px 12px auto;
+}
+
+.lateral .conteudo {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  animation: entrar 260ms var(--gaveta);
+}
+
+.lateral .cabecalho {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--linha);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes crescer {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+
+@media (max-width: 767px) {
+  .central,
+  .lateral {
+    width: 100%;
+    height: fit-content;
+    margin: auto 0 0;
+  }
+
+  .central .conteudo,
+  .lateral .conteudo {
+    height: auto;
+    max-height: 92dvh;
+    border-radius: 24px 24px 0 0;
+    animation: subir 280ms var(--gaveta);
+  }
+
+  .central .conteudo {
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+}

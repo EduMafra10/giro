@@ -1,0 +1,155 @@
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.indicador {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--fundo-do-cartao);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 12px 24px -16px rgb(10 14 22 / 0.7);
+}
+
+.nome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nome i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.nome em {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.15);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.indicador strong {
+  margin-top: 4px;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.legenda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgb(255 255 255 / 0.86);
+  font-size: 13px;
+}
+
+.legenda em {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 5px;
+  border-radius: 99px;
+  background: #fff;
+  color: #15171a;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.legenda em::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--cor);
+}
+
+.medidor {
+  height: 16px;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.medidor u {
+  position: relative;
+  display: block;
+  min-width: 14px;
+  height: 100%;
+  border-radius: 99px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--cor) 0 6px,
+    color-mix(in srgb, var(--cor) 68%, #000) 6px 12px
+  );
+  transition: width 380ms var(--saida);
+}
+
+.medidor u::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 9px;
+  background: #fff;
+}
+
+@media (max-width: 1380px) {
+  .nome i {
+    display: none;
+  }
+}
+
+@media (max-width: 1310px) {
+  .indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .indicadores {
+    gap: 12px;
+  }
+
+  .indicador {
+    padding: 13px;
+  }
+
+  .nome em {
+    display: none;
+  }
+
+  .indicador strong {
+    font-size: 22px;
+  }
+
+  .legenda {
+    flex-wrap: wrap;
+  }
+
+  .legenda em {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,245 @@
+.cartao {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  background: var(--cartao);
+  box-shadow: var(--sombra-cartao);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topo h2 {
+  font-size: 16px;
+  letter-spacing: -0.012em;
+}
+
+.busca {
+  width: 280px;
+}
+
+.situacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.situacoes button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 99px;
+  color: var(--texto-suave);
+  font-weight: 500;
+  transition: background-color 150ms ease;
+}
+
+.situacoes button[aria-pressed='true'] {
+  background: var(--principal);
+  color: var(--principal-texto);
+}
+
+.situacoes em {
+  margin-left: 2px;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.tabela {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+.tabela th {
+  padding: 8px 12px;
+  background: var(--cartao-2);
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabela th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.tabela th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.tabela th button {
+  min-height: 28px;
+  font-weight: 500;
+}
+
+.tabela th i {
+  color: var(--destaque);
+  font-style: normal;
+}
+
+.tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.tabela tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabela td:first-child,
+.tabela td button {
+  font-weight: 600;
+}
+
+.tabela tbody tr:has(button) {
+  cursor: pointer;
+}
+
+.tabela tr[data-destaque] td {
+  background: var(--cartao-2);
+  font-weight: 600;
+}
+
+.vazio {
+  padding: 28px 12px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.paginas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  color: var(--texto-suave);
+}
+
+.paginas span {
+  margin-right: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .situacoes button[aria-pressed='false']:hover {
+    background: var(--cartao-2);
+  }
+
+  .tabela tbody tr:not([data-destaque]):hover td {
+    background: var(--linha-hover);
+  }
+
+  .tabela tbody tr:hover button {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Telas médias escondem as colunas do meio e mantêm a situação. */
+@media (min-width: 1024px) and (max-width: 1330px) {
+  .tabela :is(th, td):nth-child(5):not(:last-child) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .tabela :is(th, td):nth-child(n + 5):not(:last-child) {
+    display: none;
+  }
+}
+
+/* No celular cada linha vira um bloco com nome, detalhe, valor e situação. */
+@media (max-width: 767px) {
+  .cartao {
+    padding: 14px;
+  }
+
+  .busca,
+  .topo .abas {
+    width: 100%;
+  }
+
+  .topo .abas button {
+    padding: 0 6px;
+  }
+
+  .situacoes {
+    flex-wrap: nowrap;
+    margin-right: -14px;
+    margin-left: -14px;
+    padding: 0 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .situacoes button {
+    flex: none;
+    min-height: 40px;
+  }
+
+  .tabela,
+  .tabela tbody {
+    display: block;
+  }
+
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .tabela tr:last-child {
+    border: 0;
+  }
+
+  .tabela td {
+    padding: 0;
+    border: 0;
+  }
+
+  .tabela td:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+
+  .tabela td:nth-child(2) {
+    grid-area: 2 / 1;
+    color: var(--texto-suave);
+    font-size: 13px;
+  }
+
+  .tabela td:nth-child(3) {
+    grid-area: 2 / 2;
+    color: var(--texto-suave);
+    font-size: 13px;
+    text-align: right;
+  }
+
+  .tabela td:last-child {
+    grid-area: 1 / 2;
+    text-align: right;
+  }
+
+  .tabela td:nth-child(n + 4):not(:last-child) {
+    display: none;
+  }
+
+  .tabela tr[data-destaque] td {
+    background: none;
+  }
+
+  .paginas button {
+    min-height: 44px;
+  }
+}

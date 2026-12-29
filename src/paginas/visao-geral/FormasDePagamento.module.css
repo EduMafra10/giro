@@ -1,0 +1,30 @@
+.funil {
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.funil li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 12px;
+}
+
+.funil span {
+  color: var(--texto-suave);
+}
+
+.funil i {
+  min-width: 8px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--dado-1);
+}
+
+.funil b {
+  font-weight: 600;
+  text-align: right;
+}

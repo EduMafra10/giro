@@ -1,0 +1,101 @@
+.grade {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grade > * {
+  grid-column: span 12;
+  min-width: 0;
+}
+
+.sete,
+.cinco,
+.oito,
+.seis,
+.tres,
+.quatro {
+  display: grid;
+}
+
+.oito {
+  scroll-margin-top: 14px;
+}
+
+.coluna {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 14px;
+}
+
+.resumos {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 1311px) {
+  .grade > .sete {
+    grid-column: span 7;
+  }
+
+  .grade > .cinco {
+    grid-column: span 5;
+  }
+
+  .grade > .oito {
+    grid-column: span 8;
+  }
+
+  .grade > .seis {
+    grid-column: span 6;
+  }
+
+  .grade > .coluna,
+  .grade > .quatro {
+    grid-column: span 4;
+  }
+
+  .grade > .resumos,
+  .grade > .tres {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1310px) {
+  .grade > .seis {
+    grid-column: span 8;
+  }
+
+  .grade > .resumos {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1310px) {
+  .coluna {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .coluna > :first-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .resumos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .grade,
+  .coluna,
+  .resumos {
+    gap: 12px;
+  }
+
+  .coluna {
+    grid-template-rows: auto;
+  }
+}

@@ -1,0 +1,147 @@
+.regioes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.regioes button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 99px;
+  color: var(--texto-suave);
+  font-weight: 500;
+  transition: background-color 150ms ease;
+}
+
+.regioes button[aria-pressed='true'] {
+  background: var(--principal);
+  color: var(--principal-texto);
+}
+
+.lugar {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.mapa {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ranking {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.ranking h3 {
+  padding: 2px 8px 6px;
+  font-size: 14px;
+}
+
+.ranking button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 8px;
+  border-radius: 12px;
+}
+
+.ranking button[aria-pressed='true'] {
+  background: var(--destaque-fundo);
+}
+
+.ranking em {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.ranking b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking i {
+  grid-column: 2 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--trilho);
+}
+
+.ranking u {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--dado-1);
+}
+
+.nota {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--cartao-2);
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.nota b {
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nota dl {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.nota dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nota dd {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .regioes button[aria-pressed='false']:hover,
+  .ranking button[aria-pressed='false']:hover {
+    background: var(--cartao-2);
+  }
+}
+
+@media (max-width: 767px) {
+  .regioes {
+    flex-wrap: nowrap;
+    margin-right: -14px;
+    margin-left: -14px;
+    padding: 0 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .regioes button {
+    flex: none;
+    min-height: 40px;
+  }
+
+  .lugar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

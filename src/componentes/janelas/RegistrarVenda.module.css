@@ -1,0 +1,77 @@
+.formulario {
+  display: grid;
+  gap: 14px;
+}
+
+.dupla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo > label,
+.campo > span {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--texto-suave) 55%, transparent);
+  border-radius: 14px;
+  background: var(--botao);
+  font-size: 16px;
+}
+
+.campo input::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+.campo input[aria-invalid='true'] {
+  border-color: var(--critico);
+}
+
+.campo button[aria-haspopup] {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+}
+
+.campo [role='listbox'] {
+  max-height: 230px;
+}
+
+.erro {
+  color: var(--critico);
+  font-size: 13px;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.total strong {
+  color: var(--texto);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.formulario > button {
+  min-height: 46px;
+}

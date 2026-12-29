@@ -1,0 +1,67 @@
+.botao {
+  padding-left: 5px;
+}
+
+.botao i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--principal);
+  color: var(--principal-texto);
+}
+
+.painel {
+  width: 360px;
+}
+
+.painel h2 {
+  font-size: 16px;
+  letter-spacing: -0.012em;
+}
+
+.legenda {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.lista {
+  margin-top: 12px;
+}
+
+.lista li {
+  border-top: 1px solid var(--linha);
+}
+
+.lista button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.lista svg {
+  color: var(--texto-suave);
+  transition: transform 180ms ease;
+}
+
+.lista [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.lista p {
+  padding-bottom: 14px;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+@media (max-width: 767px) {
+  .lugar {
+    display: none;
+  }
+}

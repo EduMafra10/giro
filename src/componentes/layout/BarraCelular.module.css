@@ -1,0 +1,35 @@
+.barra {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .barra {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--linha);
+    background: var(--painel);
+  }
+
+  .barra > * {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    min-height: 50px;
+    border-radius: 14px;
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .barra [aria-current='page'] {
+    background: var(--cartao-2);
+    color: var(--texto);
+  }
+}

@@ -1,0 +1,21 @@
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tamanho);
+  height: var(--tamanho);
+  border-radius: 99px;
+  background: var(--cor, var(--principal));
+  color: #fff;
+  font-size: calc(9px + var(--tamanho) / 9);
+  font-weight: 600;
+}
+
+.avatar:not([style*='--cor']) {
+  color: var(--principal-texto);
+}
+
+.avatar[data-destaque] {
+  background: var(--destaque-fundo);
+  color: var(--destaque);
+}

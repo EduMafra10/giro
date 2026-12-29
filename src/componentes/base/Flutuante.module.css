@@ -1,0 +1,29 @@
+.lugar {
+  position: relative;
+  min-width: 0;
+}
+
+.painel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  max-height: min(620px, 74vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 16px;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  background: var(--camada);
+  box-shadow: var(--sombra-camada);
+  transform-origin: 20% 0;
+  animation: abrir 170ms var(--saida);
+}
+
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+}

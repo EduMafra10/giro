@@ -1,0 +1,51 @@
+.lista {
+  display: grid;
+  margin-top: 8px;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.lista button {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 56px;
+  padding: 7px 4px;
+  border-radius: 10px;
+}
+
+.lista b,
+.lista small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lista b {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lista small {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.lista span:nth-child(2) {
+  min-width: 0;
+}
+
+.lista span:last-child {
+  text-align: right;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lista button:hover {
+    background: var(--cartao-2);
+  }
+}

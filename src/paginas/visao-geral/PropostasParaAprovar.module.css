@@ -1,0 +1,130 @@
+.totais {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--cartao-2);
+}
+
+.totais div {
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  background: var(--cartao);
+}
+
+.totais dt {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.totais dd {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.propostas {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--cartao-2);
+}
+
+.propostas:empty {
+  display: none;
+}
+
+.propostas li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 82px;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 9px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  background: var(--cartao);
+}
+
+.propostas b,
+.propostas small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.propostas b {
+  font-weight: 600;
+}
+
+.propostas small {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.quem {
+  min-width: 0;
+  min-height: 40px;
+}
+
+.decidir {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.decidir button {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+.vazio {
+  padding: 24px 10px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quem:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 767px) {
+  .totais div {
+    padding: 9px 10px;
+  }
+
+  .totais dt {
+    font-size: 12px;
+  }
+
+  .totais dd {
+    font-size: 15px;
+  }
+
+  .propostas li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .propostas li > div {
+    text-align: right;
+  }
+
+  .propostas li > span {
+    justify-self: start;
+  }
+
+  .decidir button {
+    width: 52px;
+    min-height: 44px;
+  }
+}

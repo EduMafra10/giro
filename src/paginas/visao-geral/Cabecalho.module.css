@@ -1,0 +1,148 @@
+.cabecalho {
+  padding: 16px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  background: var(--cartao);
+  box-shadow: var(--sombra-cartao);
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.titulo h1 {
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.titulo p {
+  color: var(--texto-suave);
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px;
+  border-radius: 99px;
+  background: var(--cartao-2);
+}
+
+.andamento {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  padding: 0 12px;
+  border-right: 1px solid var(--linha);
+  border-left: 1px solid var(--linha);
+  white-space: nowrap;
+}
+
+.andamento i {
+  width: 96px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--trilho);
+}
+
+.andamento u {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--dado-1);
+}
+
+.atualizado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.atualizado::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 9px;
+  background: var(--verde);
+}
+
+.filtros .periodo {
+  margin-left: auto;
+  background: none;
+}
+
+@media (max-width: 1310px) {
+  .atualizado {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .titulo {
+    flex-wrap: wrap;
+  }
+
+  .titulo h1 {
+    font-size: 21px;
+  }
+
+  .acoes {
+    width: 100%;
+    margin: 0;
+  }
+
+  .acoes button {
+    flex: 1;
+  }
+
+  .filtros {
+    flex-wrap: wrap;
+    border-radius: 18px;
+  }
+
+  .filtros > :nth-child(-n + 2) {
+    flex: 1 1 40%;
+  }
+
+  .filtros > :nth-child(-n + 2) button {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .andamento {
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 8px;
+    border: 0;
+  }
+
+  .andamento i {
+    flex: 1;
+  }
+
+  .filtros .periodo {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .acoes {
+    flex-wrap: wrap;
+  }
+}

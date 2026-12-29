@@ -1,0 +1,64 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  background: var(--cartao);
+  box-shadow: var(--sombra-cartao);
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.comIcone {
+  align-items: center;
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 99px;
+  background: var(--destaque-fundo);
+  color: var(--destaque);
+}
+
+.textos {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.legenda {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.valor {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 767px) {
+  .cartao {
+    padding: 14px;
+  }
+}

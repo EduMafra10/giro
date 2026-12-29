@@ -1,0 +1,60 @@
+.busca {
+  margin-top: 12px;
+}
+
+.gerentes {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.gerentes button {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px 11px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  background: var(--cartao);
+}
+
+.gerentes button > span:nth-child(2) {
+  min-width: 0;
+}
+
+.gerentes b,
+.gerentes small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gerentes b {
+  font-weight: 600;
+}
+
+.gerentes small {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.vazio {
+  padding: 10px;
+  color: var(--texto-suave);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gerentes button:hover {
+    border-color: var(--texto-suave);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1310px) {
+  .gerentes {
+    grid-template-columns: 1fr 1fr;
+  }
+}

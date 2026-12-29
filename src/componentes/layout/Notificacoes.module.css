@@ -1,0 +1,105 @@
+.ponto {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--critico);
+  box-shadow: 0 0 0 2px var(--botao);
+}
+
+.painel {
+  right: 0;
+  left: auto;
+  width: 356px;
+  padding: 0;
+  transform-origin: 92% 0;
+}
+
+.painel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 10px 16px;
+}
+
+.painel h2 {
+  font-size: 16px;
+  letter-spacing: -0.012em;
+}
+
+.painel header button {
+  min-height: 32px;
+  color: var(--destaque);
+  font-weight: 500;
+}
+
+.painel li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--linha);
+}
+
+.painel li > i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--neutro-fundo);
+  color: var(--neutro);
+}
+
+.painel li > i::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: currentColor;
+}
+
+.painel li > i[data-tom='bom'] {
+  background: var(--bom-fundo);
+  color: var(--bom);
+}
+
+.painel li > i[data-tom='atencao'] {
+  background: var(--atencao-fundo);
+  color: var(--atencao);
+}
+
+.painel li > i[data-tom='critico'] {
+  background: var(--critico-fundo);
+  color: var(--critico);
+}
+
+.painel b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.painel p,
+.painel span {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.painel li button {
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .painel {
+    position: fixed;
+    top: 66px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100dvh - 160px);
+  }
+}

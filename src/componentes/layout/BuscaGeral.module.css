@@ -1,0 +1,73 @@
+.busca {
+  position: relative;
+  width: 270px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.achados {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: max(100%, 280px);
+  max-height: min(440px, 60vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  background: var(--camada);
+  box-shadow: var(--sombra-camada);
+}
+
+.achados button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.achados b,
+.achados small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.achados b {
+  font-weight: 600;
+}
+
+.achados small,
+.achados p {
+  color: var(--texto-suave);
+}
+
+.achados small {
+  font-size: 13px;
+}
+
+.achados p {
+  padding: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .achados button:hover {
+    background: var(--cartao-2);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1310px) {
+  .busca {
+    width: 200px;
+  }
+}
+
+@media (max-width: 767px) {
+  .busca {
+    display: none;
+  }
+}

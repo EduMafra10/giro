@@ -1,0 +1,137 @@
+.pagina {
+  display: grid;
+  gap: 14px;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 2px 2px;
+}
+
+.cabecalho h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.cabecalho p {
+  color: var(--texto-suave);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.indicadores div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  background: var(--cartao);
+  box-shadow: var(--sombra-cartao);
+}
+
+.indicadores dt {
+  color: var(--texto-suave);
+}
+
+.indicadores dd {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.indicadores dd:last-child {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.indicadores dd[data-tom='bom'] {
+  color: var(--bom);
+}
+
+.indicadores dd[data-tom='atencao'] {
+  color: var(--atencao);
+}
+
+.indicadores dd[data-tom='critico'] {
+  color: var(--critico);
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 1023px) {
+  .indicadores,
+  .graficos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .graficos > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .pagina,
+  .indicadores,
+  .graficos {
+    gap: 12px;
+  }
+
+  .cabecalho h1 {
+    font-size: 24px;
+  }
+
+  .filtros {
+    width: 100%;
+  }
+
+  .filtros > div {
+    flex: 1;
+  }
+
+  .filtros > div button {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .filtros > button {
+    width: 100%;
+  }
+
+  .indicadores div {
+    padding: 14px;
+  }
+
+  .indicadores dd {
+    font-size: 22px;
+  }
+
+  .graficos {
+    grid-template-columns: minmax(0, 1fr);
+    order: 3;
+  }
+}

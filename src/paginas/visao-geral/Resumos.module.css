@@ -1,0 +1,95 @@
+.resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--cartao-2);
+}
+
+.resumo strong {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.resumo small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.tendencia {
+  flex: none;
+  width: 96px;
+  height: 46px;
+  padding: 6px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--cartao);
+}
+
+.oficina {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--cartao-vendas);
+  color: #fff;
+}
+
+.oficina h2 {
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.oficina p {
+  margin-top: 2px;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 13px;
+}
+
+.oficina strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.oficina small {
+  color: rgb(255 255 255 / 0.82);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.medidor {
+  display: block;
+  height: 16px;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.medidor u {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--azul) 0 6px,
+    color-mix(in srgb, var(--azul) 68%, #000) 6px 12px
+  );
+  transition: width 380ms var(--saida);
+}
+
+@media (max-width: 767px) {
+  .oficina {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,69 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--botao-borda);
+  border-radius: 99px;
+  background: var(--botao);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    transform 140ms var(--saida);
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.menor {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.icone {
+  position: relative;
+  flex: none;
+  width: 40px;
+  padding: 0;
+}
+
+.principal {
+  border-color: transparent;
+  background: var(--principal);
+  color: var(--principal-texto);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .botao:hover:not(:disabled) {
+    background: var(--botao-hover);
+  }
+
+  .principal:hover:not(:disabled) {
+    background: var(--principal-hover);
+  }
+}
+
+@media (max-width: 767px) {
+  .botao {
+    min-height: 44px;
+  }
+
+  .menor {
+    min-height: 40px;
+  }
+
+  .icone {
+    width: 44px;
+  }
+}

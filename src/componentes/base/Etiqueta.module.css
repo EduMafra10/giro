@@ -1,0 +1,49 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 99px;
+  background: var(--neutro-fundo);
+  color: var(--neutro);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.etiqueta::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 9px;
+  background: currentColor;
+}
+
+.semPonto {
+  padding: 3px 9px;
+}
+
+.semPonto::before {
+  display: none;
+}
+
+.etiqueta[data-tom='bom'] {
+  background: var(--bom-fundo);
+  color: var(--bom);
+}
+
+.etiqueta[data-tom='atencao'] {
+  background: var(--atencao-fundo);
+  color: var(--atencao);
+}
+
+.etiqueta[data-tom='critico'] {
+  background: var(--critico-fundo);
+  color: var(--critico);
+}
+
+.etiqueta[data-tom='destaque'] {
+  background: var(--destaque-fundo);
+  color: var(--destaque);
+}

@@ -1,0 +1,33 @@
+.grupo {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--cartao-2);
+}
+
+.grupo button {
+  flex: 1 0 auto;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 99px;
+  color: var(--texto-suave);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.grupo button[aria-pressed='true'] {
+  background: var(--principal);
+  color: var(--principal-texto);
+}
+
+@media (max-width: 767px) {
+  .grupo button {
+    min-height: 40px;
+  }
+}
